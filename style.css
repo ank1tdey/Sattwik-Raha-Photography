@@ -426,25 +426,6 @@ button {
   color: var(--soft);
   font-size: 16px;
 }
-.reach {
-  display: none;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-.reach a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  min-height: 54px;
-  border-bottom: 1px solid var(--line);
-}
-.reach b {
-  font-weight: 400;
-  color: var(--soft);
-}
 
 .rows {
   container-type: inline-size;
@@ -676,6 +657,23 @@ textarea:focus {
 }
 .foot a:hover {
   color: #000;
+}
+.reach {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 20px;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 18px;
+}
+.foot .reach a {
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  padding: 0;
+}
+.reach a + a {
+  border-left: 1px solid var(--line);
 }
 
 /* ---------- Photo viewer ---------- */
@@ -913,15 +911,17 @@ html:has(#box[open]) {
   .say .link {
     display: none;
   }
-  .reach {
-    display: block;
-  }
-  body[data-view='home'] .foot {
+  .foot {
     border: 0;
-    padding-top: 20px;
+    padding: 0 0 30px;
+    text-align: center;
   }
-  body[data-view='home'] .foot div {
+  .foot div,
+  .sky {
     display: none;
+  }
+  .reach {
+    display: grid;
   }
 }
 /* a phone turned sideways */
@@ -949,9 +949,18 @@ html:has(#box[open]) {
   .say .link {
     display: none;
   }
-  .reach {
+  .foot {
     display: block;
-    grid-column: 1/-1;
+    border: 0;
+    padding: 0 0 26px;
+    text-align: center;
+  }
+  .foot div,
+  .sky {
+    display: none;
+  }
+  .reach {
+    display: grid;
   }
 }
 @media (prefers-reduced-motion: reduce) {
