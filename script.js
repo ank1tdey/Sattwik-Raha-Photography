@@ -133,47 +133,24 @@
   /* ---------- Opening slideshow: moves by itself every few seconds; arrows, swipe and arrow keys work too ---------- */
   const PAUSE = 4500; // time on each slide, in milliseconds
   const run = $('slides'),
-    phone = matchMedia('(max-width:599px)');
-  const laptopSet = [...run.children].map((s) => [...s.children]); // laptop: as written in index.html
-  const phoneSet = Object.values(
-    laptopSet
-      .flat()
-      .sort((a, b) => a.dataset.phone - b.dataset.phone)
-      .reduce((g, b) => {
-        (g[Math.floor(b.dataset.phone)] ??= []).push(b);
-        return g;
-      }, {}),
-  ); // phone: one upright photo, or two landscape ones stacked
+    real = [...run.children],
+    n = real.length;
   const copy = (s) => {
     const c = s.cloneNode(true);
     c.inert = true;
     c.setAttribute('aria-hidden', 'true');
     return c;
   };
-  const wide = () => run.getBoundingClientRect().width;
-  let real,
-    all,
-    n,
-    pos = 1,
+  run.prepend(copy(real[n - 1]));
+  run.append(copy(real[0])); // copies at both ends make the loop seamless
+  const all = [...run.children],
+    wide = () => run.getBoundingClientRect().width;
+  let pos = 1,
     goal = 1,
     playing = !calm.matches,
     seen = true,
     timer,
     settle;
-  const deal = () => {
-    real = (phone.matches ? phoneSet : laptopSet).map((photos) => {
-      const s = document.createElement('div');
-      s.className = 'slide';
-      s.append(...photos);
-      return s;
-    });
-    n = real.length;
-    all = [copy(real[n - 1]), ...real, copy(real[0])]; // copies at both ends make the loop seamless
-    run.replaceChildren(...all);
-    pos = goal = 1;
-    hop(1);
-    land();
-  };
   const hop = (i) => run.scrollTo({ left: i * wide(), behavior: 'instant' });
   const ready = (i) => {
     for (const s of all.slice(Math.max(0, i - 1), i + 3))
@@ -249,8 +226,8 @@
     }
   }).observe(run); // keeps its place on resize and when coming back to this page
   label();
-  deal();
-  phone.addEventListener('change', deal);
+  hop(1);
+  land();
 
   /* ---------- Opening: waits for the first photo, then click, flash, and the site opens. A tap fires it early ---------- */
   const intro = $('intro'),

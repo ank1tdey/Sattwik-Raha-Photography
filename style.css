@@ -658,23 +658,6 @@ textarea:focus {
 .foot a:hover {
   color: #000;
 }
-.reach {
-  display: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 20px;
-  border-block: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 18px;
-}
-.foot .reach a {
-  display: grid;
-  place-items: center;
-  min-height: 58px;
-  padding: 0;
-}
-.reach a + a {
-  border-left: 1px solid var(--line);
-}
 
 /* ---------- Photo viewer ---------- */
 @keyframes develop {
@@ -871,66 +854,17 @@ html:has(#box[open]) {
     display: block;
   }
 }
-/* ---------- Phones: the home page is only the slideshow, one line of text and the contacts.
-   The galleries are reached from the three-line menu ---------- */
+/* phones: same pages as on a laptop, without the Skylark links */
 @media (max-width: 599px) {
-  .view[data-view='home'] :is(.rows, .wide, .call) {
+  .sky,
+  .foot [href*='skylark'] {
     display: none;
-  }
-  .hero {
-    gap: 0;
-    padding-top: 0;
-  }
-  .frame {
-    aspect-ratio: auto;
-    height: clamp(380px, calc(100svh - var(--top) - 104px), 134vw);
-  }
-  .slide {
-    flex-direction: column;
-    gap: 6px;
-  }
-  .slide button {
-    position: relative;
-    width: 100%;
-    height: auto;
-  }
-  .slide img {
-    position: absolute;
-    inset: 0;
-  }
-  .slide [src*='bridal-veil'] {
-    object-position: 24% 50%;
-  }
-  .say {
-    padding: 8px 0 28px;
-  }
-  .say h1 {
-    font-size: min(8.2vw, 36px);
-    line-height: 1.14;
-  }
-  .say .link {
-    display: none;
-  }
-  .foot {
-    border: 0;
-    padding: 0 0 30px;
-    text-align: center;
-  }
-  .foot div,
-  .sky {
-    display: none;
-  }
-  .reach {
-    display: grid;
   }
 }
-/* a phone turned sideways */
+/* a phone turned sideways: the slideshow box still fits the screen */
 @media (min-width: 600px) and (max-height: 500px) and (pointer: coarse) {
   :root {
     --top: 70px;
-  }
-  .view[data-view='home'] :is(.rows, .wide, .call) {
-    display: none;
   }
   .hero {
     grid-template-columns: calc((100svh - var(--top) - 58px) * 1.5) minmax(0, 1fr);
@@ -946,21 +880,9 @@ html:has(#box[open]) {
   .say h1 {
     font-size: 30px;
   }
-  .say .link {
+  .sky,
+  .foot [href*='skylark'] {
     display: none;
-  }
-  .foot {
-    display: block;
-    border: 0;
-    padding: 0 0 26px;
-    text-align: center;
-  }
-  .foot div,
-  .sky {
-    display: none;
-  }
-  .reach {
-    display: grid;
   }
 }
 @media (prefers-reduced-motion: reduce) {
