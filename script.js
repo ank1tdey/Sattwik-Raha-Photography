@@ -1,13 +1,15 @@
 /* Sattwik Raha Photography
-   Pages, photo viewer, slideshow, opening animation and contact form */
+   Pages, photo viewer, full gallery, enquiry form and opening animation */
 {
   const $ = (id) => document.getElementById(id),
     body = document.body;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
   /* ---------- Pages: each .view is a page, chosen by the #name in the address ---------- */
   const views = [...document.querySelectorAll('.view')],
     links = [...document.querySelectorAll('#nav a')],
     spot = {};
+  const shoots = ['wedding', 'pre-wedding', 'portraits', 'fashion'];
   let now = 'home',
     clicked = false,
     first = true;
@@ -17,26 +19,48 @@
     $('menu').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     $('main').inert = open;
   };
+  const has = document.querySelector('.has');
+  has.addEventListener('mouseenter', () => has.classList.remove('done')); // the list closes after a choice, and opens again on the next hover
+  const drop = (open) => {
+    has.classList.toggle('show', open);
+    $('more').setAttribute('aria-expanded', open);
+  };
   const show = () => {
     let name = location.hash.slice(1);
     if (!views.some((v) => v.dataset.view === name)) name = 'home';
     if (!first) spot[now] = scrollY;
     if ($('box').open) $('box').close();
+    if (name === 'full-gallery') fill();
     for (const v of views) v.hidden = v.dataset.view !== name;
+    const parent = shoots.includes(name) || name === 'full-gallery' ? '#gallery' : '';
     for (const a of links)
-      a.hash === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      a.hash === '#' + name
+        ? a.setAttribute('aria-current', 'page')
+        : a.hash === parent
+          ? a.setAttribute('aria-current', 'true')
+          : a.removeAttribute('aria-current');
     const v = views.find((v) => !v.hidden);
     body.dataset.view = now = name;
     document.title = (v.dataset.title ? v.dataset.title + ', ' : '') + 'Sattwik Raha Photography';
     menu(false);
+    drop(false);
+    has.classList.add('done');
     if (!first) {
       scrollTo(0, clicked ? 0 : spot[name] || 0);
       if (clicked) v.querySelector('h1').focus({ preventScroll: true });
     }
     first = clicked = false;
   };
+  /* the full gallery takes its rows from the four category pages, in turn */
+  const fill = () => {
+    if ($('everything').children.length) return;
+    const sets = shoots.map((s) => [...document.querySelectorAll('[data-view="' + s + '"] .row')]);
+    for (let i = 0; i < Math.max(...sets.map((s) => s.length)); i++)
+      for (const s of sets) if (s[i]) $('everything').append(s[i].cloneNode(true));
+  };
   addEventListener('hashchange', show);
   document.addEventListener('click', (e) => {
+    if (!e.target.closest('.has')) drop(false);
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     if (a.hash === '#main') {
@@ -47,22 +71,25 @@
     if (a.hash === (location.hash || '#home')) {
       e.preventDefault();
       menu(false);
+      drop(false);
       scrollTo(0, 0);
     } else clicked = true;
   });
   $('menu').addEventListener('click', () => menu(!body.classList.contains('open')));
+  $('more').addEventListener('click', () => drop($('more').getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && body.classList.contains('open')) {
+    if (e.key !== 'Escape') return;
+    if (body.classList.contains('open')) {
       menu(false);
       $('menu').focus();
     }
+    drop(false);
   });
   show();
 
-  /* ---------- Photo viewer: swipe, arrow keys, or Previous and Next ---------- */
+  /* ---------- Photo viewer: swipe, arrow keys, or the two arrows ---------- */
   const box = $('box'),
-    reel = $('reel'),
-    calm = matchMedia('(prefers-reduced-motion:reduce)');
+    reel = $('reel');
   let set = [],
     at = 0,
     aim = 0,
@@ -78,8 +105,10 @@
     aim = Math.max(0, Math.min(set.length - 1, i));
     reel.scrollTo({ left: aim * reel.clientWidth, behavior: jump || calm.matches ? 'instant' : 'smooth' });
   };
-  const openAt = (b, list) => {
-    set = list;
+  $('main').addEventListener('click', (e) => {
+    const b = e.target.closest('.mosaic button');
+    if (!b) return;
+    set = [...b.closest('.mosaic').querySelectorAll('button')];
     reel.replaceChildren(
       ...set.map((s) => {
         const f = document.createElement('figure'),
@@ -87,7 +116,7 @@
           im = new Image(+from.getAttribute('width'), +from.getAttribute('height'));
         im.loading = 'lazy';
         im.alt = from.alt;
-        im.style.setProperty('--w', (s.dataset.w || from.getAttribute('width')) + 'px');
+        im.style.setProperty('--w', from.getAttribute('width') + 'px');
         im.src = from.getAttribute('src');
         f.append(im);
         return f;
@@ -97,12 +126,7 @@
     mark(set.indexOf(b));
     go(at, true);
     $('shut').focus();
-  };
-  for (const grid of document.querySelectorAll('.grid'))
-    grid.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (b) openAt(b, [...grid.querySelectorAll('button')]);
-    });
+  });
   reel.addEventListener(
     'scroll',
     () => {
@@ -130,104 +154,73 @@
     if (box.open) go(at, true);
   });
 
-  /* ---------- Opening slideshow: moves by itself every few seconds; arrows, swipe and arrow keys work too ---------- */
-  const PAUSE = 4500; // time on each slide, in milliseconds
-  const run = $('slides'),
-    real = [...run.children],
-    n = real.length;
-  const copy = (s) => {
-    const c = s.cloneNode(true);
-    c.inert = true;
-    c.setAttribute('aria-hidden', 'true');
-    return c;
-  };
-  run.prepend(copy(real[n - 1]));
-  run.append(copy(real[0])); // copies at both ends make the loop seamless
-  const all = [...run.children],
-    wide = () => run.getBoundingClientRect().width;
-  let pos = 1,
-    goal = 1,
-    playing = !calm.matches,
-    seen = true,
-    timer,
-    settle;
-  const hop = (i) => run.scrollTo({ left: i * wide(), behavior: 'instant' });
-  const ready = (i) => {
-    for (const s of all.slice(Math.max(0, i - 1), i + 3))
-      for (const im of s.querySelectorAll('img')) im.loading = 'eager';
-  };
-  const again = () => {
-    clearTimeout(timer);
-    if (playing)
-      timer = setTimeout(() => {
-        if (seen && !document.hidden && !box.open && now === 'home') step(1);
-        else again();
-      }, PAUSE);
-  };
-  const land = () => {
-    if (!wide()) return;
-    let i = Math.round(run.scrollLeft / wide());
-    if (i < 1) {
-      i = n;
-      hop(i);
-    } else if (i > n) {
-      i = 1;
-      hop(i);
+  /* ---------- Enquiry form: checks the boxes, then opens WhatsApp with the message written ---------- */
+  const PHONE = '917003896360'; // WhatsApp number, with country code
+  const form = $('ask'),
+    fields = [...form.querySelectorAll('[required]')],
+    val = (id) => $(id).value.trim();
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  $('f-date').min = today.toISOString().slice(0, 10);
+  const good = (f) => f.value.trim() !== '' && f.validity.valid;
+  const tell = (f) => {
+    const l = f.closest('.f');
+    l.querySelector('em')?.remove();
+    const bad = !good(f);
+    l.classList.toggle('bad', bad);
+    f.setAttribute('aria-invalid', bad);
+    if (bad) {
+      const m = document.createElement('em');
+      m.textContent = f.dataset.miss;
+      l.append(m);
     }
-    pos = goal = i;
-    $('which').textContent = i + ' of ' + n;
-    ready(i);
-    again();
   };
-  const step = (d) => {
-    if (goal + d < 0 || goal + d > n + 1) land();
-    goal += d;
-    ready(goal);
-    run.scrollTo({ left: goal * wide(), behavior: calm.matches ? 'instant' : 'smooth' });
-    again();
+  const write = () => {
+    $('f-date').classList.toggle('set', !!val('f-date'));
+    let when = '';
+    if (val('f-date')) {
+      const [y, m, d] = val('f-date').split('-').map(Number);
+      when = new Date(y, m - 1, d).toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+    }
+    const text =
+      'Hello Sattwik, this is ' +
+      val('f-name') +
+      '. I would like to enquire about a shoot.\n\nEvent date: ' +
+      when +
+      '\nLocation: ' +
+      val('f-place') +
+      '\nEmail: ' +
+      val('f-email') +
+      '\n\n' +
+      val('f-note');
+    $('wa').href = 'https://wa.me/' + PHONE + (fields.every(good) ? '?text=' + encodeURIComponent(text) : '');
   };
-  run.addEventListener(
-    'scroll',
-    () => {
-      clearTimeout(settle);
-      settle = setTimeout(land, 140);
-    },
-    { passive: true },
-  );
-  run.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (b)
-      openAt(
-        b,
-        real.flatMap((s) => [...s.children]),
-      );
-  });
-  $('back').addEventListener('click', () => step(-1));
-  $('fwd').addEventListener('click', () => step(1));
-  document.querySelector('.show').addEventListener('keydown', (e) => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (d) {
+  for (const ev of ['input', 'change'])
+    form.addEventListener(ev, (e) => {
+      if (e.target.closest('.bad')) tell(e.target);
+      write();
+    });
+  $('wa').addEventListener('click', (e) => {
+    write();
+    if (!fields.every(good)) {
       e.preventDefault();
-      step(d);
+      fields.forEach(tell);
+      fields.find((f) => !good(f)).focus();
+      $('said').textContent = 'A few details are missing above.';
+      return;
     }
+    $('said').textContent =
+      'WhatsApp is opening with your enquiry. Press send there so it reaches Sattwik. You can also call +91 70038 96360.';
   });
-  const label = () => ($('play').textContent = playing ? 'Pause' : 'Play');
-  $('play').addEventListener('click', () => {
-    playing = !playing;
-    label();
-    if (playing) step(1);
-    else clearTimeout(timer);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('wa').click();
   });
-  new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(run);
-  new ResizeObserver(() => {
-    if (wide()) {
-      hop(pos);
-      land();
-    }
-  }).observe(run); // keeps its place on resize and when coming back to this page
-  label();
-  hop(1);
-  land();
+  write();
 
   /* ---------- Opening: waits for the first photo, then click, flash, and the site opens. A tap fires it early ---------- */
   const intro = $('intro'),
@@ -240,51 +233,18 @@
     await later(600); // click and flash, until the screen is white
     intro.classList.add('open');
     document.documentElement.classList.remove('wait');
-    again();
     await later(1200);
     intro.remove();
+    for (const n of ['gallery', 'about', 'enquiry']) new Image().src = 'images/hero-' + n + '.jpg'; // ready before they are asked for
   };
   if (calm.matches) intro.remove();
   else {
     document.documentElement.classList.add('wait');
     intro.addEventListener('click', fire);
-    const photo = real[0]
-      .querySelector('img')
+    const photo = document
+      .querySelector('.view:not([hidden]) img')
       .decode()
       .catch(() => {});
     Promise.race([Promise.all([later(1500), photo, document.fonts.ready]), later(4500)]).then(fire);
   }
-
-  /* ---------- Contact form: writes the WhatsApp message as people type ---------- */
-  const form = $('ask'),
-    val = (id) => $(id).value.trim();
-  const write = () => {
-    const kind =
-      {
-        Wedding: 'a wedding',
-        'Couple shoot': 'a couple shoot',
-        'Bridal portrait': 'a bridal portrait',
-        'Fashion shoot': 'a fashion shoot',
-      }[val('f-kind')] || 'a shoot';
-    let when = '';
-    if (val('f-date')) {
-      const [y, m, d] = val('f-date').split('-').map(Number);
-      when =
-        ' on ' +
-        new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-    const text =
-      'Hello Sattwik, ' +
-      (val('f-name') ? 'this is ' + val('f-name') + '. ' : '') +
-      'I would like to ask about ' +
-      kind +
-      when +
-      (val('f-place') ? ' in ' + val('f-place') : '') +
-      '.' +
-      (val('f-note') ? ' ' + val('f-note') : '');
-    $('wa').href = 'https://wa.me/917003896360?text=' + encodeURIComponent(text);
-  };
-  for (const ev of ['input', 'change']) form.addEventListener(ev, write);
-  form.addEventListener('submit', (e) => e.preventDefault());
-  write();
 }
