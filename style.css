@@ -312,10 +312,10 @@ button {
   inset: 0;
   background: #0006;
 } /* quietens the photos */
-.wall img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.wall i {
+  background-repeat: no-repeat;
+  background-position: var(--at);
+  background-size: var(--size);
 }
 .wall b {
   background: #000;
@@ -323,6 +323,10 @@ button {
 .a {
   --t: max(20vw, 33.4svh);
   grid: repeat(3, var(--t)) / repeat(5, var(--t));
+}
+.a i {
+  background-image: url(images/wall.jpg);
+  --size: 506.667% 304%;
 }
 .b {
   --t: max(33.4vw, 33.4svh);
@@ -1166,7 +1170,7 @@ html:has(#box[open]) {
     --t: max(25vw, 10.1svh);
     grid: repeat(10, var(--t)) / repeat(4, var(--t));
   }
-  .a img {
+  .a i {
     grid-area: span 2 / span 2;
   }
   .a .x {
@@ -1191,11 +1195,12 @@ html:has(#box[open]) {
     grid: minmax(0, 1fr) 60vw minmax(0, 1fr) / 100vw;
     place-content: stretch;
   }
-  .b img {
+  .b i {
     display: none;
   }
   .b .on {
     display: block;
+    background-position-y: 42%;
   }
   #enter {
     --t: max(50vw, 20.2svh);

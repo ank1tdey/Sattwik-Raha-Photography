@@ -232,8 +232,15 @@
     later = (ms) => new Promise((done) => setTimeout(done, ms));
   const behind = ['.skip', '.top', '#main', '.foot'].map((s) => document.querySelector(s)),
     greet = now === 'home';
-  const large = [...door.querySelectorAll('.b img')],
-    loaded = (list) => Promise.all(list.map((i) => i.decode().catch(() => {})));
+  const large = [...door.querySelectorAll('.b i')],
+    loaded = (list) =>
+      Promise.all(
+        list.map((src) => {
+          const i = new Image();
+          i.src = src;
+          return i.decode().catch(() => {});
+        }),
+      );
   let fired = false,
     entered = false,
     turn;
@@ -243,9 +250,9 @@
   };
   const welcome = async () => {
     // the first wall is showing: bring in the second, then let them take turns
-    for (const i of large) i.src = i.dataset.src;
+    for (const i of large) i.style.backgroundImage = 'url(' + i.dataset.src + ')';
     if (calm.matches) return;
-    await loaded(large.filter((i) => i.offsetWidth));
+    await loaded(large.filter((i) => i.offsetWidth).map((i) => i.dataset.src));
     if (!entered) turn = setInterval(() => door.classList.toggle('turn'), WALL);
   };
   const comeIn = async () => {
@@ -272,7 +279,8 @@
     else hold(false);
     await later(1200);
     intro.remove();
-    for (const n of ['gallery', 'about', 'enquiry']) new Image().src = 'images/hero-' + n + '.jpg'; // ready before they are asked for
+    for (const n of ['wedding-mukut', 'hero-about', 'pre-wedding-field'])
+      new Image().src = 'images/' + n + '.jpg'; // page-top photos, ready before they are asked for
   };
   if (!greet) door.remove();
   if (calm.matches) {
@@ -285,9 +293,7 @@
   } else {
     hold(true);
     intro.addEventListener('click', fire);
-    const photos = greet
-      ? [...door.querySelectorAll('.a img')]
-      : [document.querySelector('.view:not([hidden]) img')];
+    const photos = [greet ? 'images/wall.jpg' : document.querySelector('.view:not([hidden]) img').src];
     Promise.race([Promise.all([later(1500), loaded(photos), document.fonts.ready]), later(5000)]).then(fire);
   }
 }
