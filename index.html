@@ -7,10 +7,9 @@
 <meta name="description" content="Sattwik Raha photographs weddings, pre-weddings, portraits and fashion in Kolkata. See the gallery and send an enquiry.">
 <meta name="theme-color" content="#fdf8f4">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/crimson-text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/hero-home.jpg" as="image">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<noscript><style>[hidden]{display:block!important}#intro{display:none}</style></noscript>
+<noscript><style>[hidden]{display:block!important}#intro,#door{display:none}</style></noscript>
 </head>
 <body data-view="home">
 
@@ -25,7 +24,7 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
 </svg>
 
-<!-- Opening screen. Camera icon: Heroicons by Tailwind Labs (MIT licence); shutter button, iris and flash added -->
+<!-- Opening, part 1. Camera icon: Heroicons by Tailwind Labs (MIT licence); shutter button, iris and flash added -->
 <div id="intro" aria-hidden="true">
   <div class="cam">
     <svg viewBox="0 0 24 24">
@@ -42,10 +41,43 @@
   </div>
 </div>
 
+<!-- Opening, part 2: the Enter screen. Its photos are in images/wall, all square -->
+<div id="door">
+  <div class="wall a" aria-hidden="true">
+    <img src="images/wall/betel-leaf.jpg" width="600" height="600" alt="">
+    <img src="images/wall/lamplight.jpg" width="600" height="600" alt="">
+    <img src="images/wall/candlelight.jpg" width="600" height="600" alt="">
+    <img src="images/wall/silhouette.jpg" width="600" height="600" alt="">
+    <img class="x" src="images/wall/nose-ring.jpg" width="600" height="600" alt="">
+    <img class="k1" src="images/wall/white-jacket.jpg" width="600" height="600" alt="">
+    <img class="k2" src="images/wall/mukut.jpg" width="600" height="600" alt="">
+    <b></b>
+    <img class="k3" src="images/wall/first-look.jpg" width="600" height="600" alt="">
+    <img class="k4" src="images/wall/reception-lights.jpg" width="600" height="600" alt="">
+    <img src="images/wall/bridal-veil.jpg" width="600" height="600" alt="">
+    <img src="images/wall/field.jpg" width="600" height="600" alt="">
+    <img src="images/wall/gold-lehenga.jpg" width="600" height="600" alt="">
+    <img src="images/wall/black-and-red.jpg" width="600" height="600" alt="">
+    <img class="x" src="images/wall/sunset.jpg" width="600" height="600" alt="">
+  </div>
+  <div class="wall b" aria-hidden="true">
+    <img data-src="images/wall/large-fire.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <img data-src="images/wall/large-hands-joined.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <img data-src="images/wall/large-bangles.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <img class="on" data-src="images/wall/large-candlelight.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <b></b>
+    <img class="on" data-src="images/wall/large-mukut.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <img data-src="images/wall/large-stone-steps.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <img data-src="images/wall/large-gold-lehenga.jpg" width="1000" height="1000" loading="lazy" alt="">
+    <img data-src="images/wall/large-garden-wall.jpg" width="1000" height="1000" loading="lazy" alt="">
+  </div>
+  <button id="enter" type="button" aria-label="Sattwik Raha Photography. Enter the site"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1.6 2 218.4 63" aria-hidden="true"><path d="M16.44 29.68Q16.44 28.1 15.73 27.01Q15.03 25.93 13.86 25.14Q12.69 24.34 11.28 23.71Q9.87 23.08 8.46 22.41Q7.06 21.74 5.89 20.91Q4.72 20.08 4.01 18.91Q3.3 17.73 3.3 16.05Q3.3 14.01 4.28 12.52Q5.25 11.03 7.01 10.2Q8.76 9.38 11.09 9.38Q12.84 9.38 14.57 9.83Q16.29 10.29 17.61 11.19L16.82 12.99Q15.65 12.03 14.04 11.48Q12.44 10.93 10.76 10.93Q8.95 10.93 7.7 11.57Q6.44 12.21 5.82 13.26Q5.2 14.31 5.2 15.62Q5.2 16.99 5.92 17.96Q6.64 18.93 7.81 19.65Q8.98 20.37 10.39 20.99Q11.8 21.62 13.21 22.31Q14.61 23.01 15.78 23.92Q16.95 24.83 17.67 26.12Q18.39 27.41 18.39 29.22Q18.39 31.42 17.36 33.03Q16.32 34.64 14.47 35.5Q12.62 36.36 10.14 36.36Q7.72 36.36 5.61 35.61Q3.51 34.86 2.11 33.54L3.17 31.88Q4.59 33.25 6.51 34Q8.43 34.76 10.5 34.76Q13.35 34.76 14.9 33.36Q16.44 31.97 16.44 29.68ZM35.63 36.18Q34.24 36.18 33.43 35.18Q32.63 34.18 32.67 32.25L32.82 24.36Q32.86 23.06 32.53 22.24Q32.2 21.42 31.54 21.03Q30.88 20.63 30.01 20.63Q29.07 20.63 27.98 21.06Q26.89 21.48 26.09 22.37Q25.28 23.27 25.14 24.58L23.27 24.4Q23.44 23.27 24.12 22.34Q24.8 21.41 25.78 20.72Q26.76 20.03 27.93 19.66Q29.11 19.3 30.29 19.3Q32.52 19.3 33.6 20.6Q34.68 21.89 34.64 24.12L34.52 32.57Q34.52 33.66 34.9 34.24Q35.29 34.81 36.03 34.81Q36.52 34.81 37.03 34.57Q37.53 34.33 37.87 33.85L38.64 34.72Q38.1 35.41 37.33 35.79Q36.56 36.18 35.63 36.18ZM26.79 36.18Q25.09 36.18 24.02 35.23Q22.94 34.28 22.94 32.72Q22.94 31.78 23.32 31Q23.7 30.22 24.59 29.58Q25.49 28.94 27.04 28.5L33.73 26.51L33.93 27.68L27.55 29.73Q25.9 30.26 25.35 30.93Q24.81 31.61 24.81 32.43Q24.81 33.58 25.57 34.14Q26.33 34.7 27.4 34.7Q28.71 34.7 30.15 33.87Q31.6 33.04 33.32 31.62L33.81 32.43Q32.13 34.01 30.38 35.09Q28.64 36.18 26.79 36.18ZM48.16 36.28Q46.76 36.28 45.67 35.7Q44.58 35.12 43.99 34.03Q43.4 32.93 43.4 31.38V20.38L44 16.06L45.34 15.83V31.08Q45.34 32.89 46.2 33.86Q47.07 34.84 48.64 34.84Q49.58 34.84 50.51 34.48Q51.45 34.13 52.33 33.35L52.95 34.34Q51.83 35.35 50.59 35.82Q49.35 36.28 48.16 36.28ZM52.15 21.47H39.9L40.01 20.06L52.22 19.95ZM63.32 36.28Q61.92 36.28 60.83 35.7Q59.74 35.12 59.15 34.03Q58.56 32.93 58.56 31.38V20.38L59.16 16.06L60.5 15.83V31.08Q60.5 32.89 61.36 33.86Q62.23 34.84 63.8 34.84Q64.74 34.84 65.67 34.48Q66.61 34.13 67.49 33.35L68.11 34.34Q66.99 35.35 65.75 35.82Q64.51 36.28 63.32 36.28ZM67.31 21.47H55.06L55.17 20.06L67.38 19.95ZM76.27 36 70.35 19.54H72.44L77.67 34.66H76.95L82.8 19.54H84.51L90.62 34.66L90.01 34.7L94.83 19.54H96.84L90.96 36H89.22L83.14 21.08H83.8L77.94 36ZM102.24 36V19.69L104.15 19.4V36ZM122.48 36 113.95 27.98H113.22V27.3L122.02 19.54H124.57V19.61L114.48 27.87L114.7 26.54L125.25 35.92V36ZM111.78 36V7.71L113.64 7.41V36ZM140.05 36V9.68H146.85Q149.45 9.68 151.33 10.47Q153.21 11.27 154.23 12.7Q155.25 14.14 155.25 16.13Q155.25 17.81 154.51 19.3Q153.77 20.79 152.51 21.95Q151.26 23.1 149.64 23.75Q148.02 24.4 146.22 24.4H140.85V22.87H146.45Q148.24 22.87 149.76 22Q151.29 21.13 152.23 19.65Q153.18 18.18 153.18 16.44Q153.18 14.06 151.51 12.64Q149.84 11.23 146.69 11.23H142.04V36ZM160.24 36.33Q158.68 36.33 157.42 35.8Q156.16 35.27 154.93 34.08Q153.69 32.88 152.21 30.87L147.05 23.79L148.71 23.21L154.13 30.12Q155.54 31.91 156.65 32.94Q157.76 33.97 158.77 34.4Q159.78 34.83 160.87 34.83Q161.27 34.83 161.81 34.78Q162.34 34.72 162.92 34.56L163.35 35.81Q162.45 36.09 161.69 36.21Q160.94 36.33 160.24 36.33ZM177.27 36.18Q175.88 36.18 175.07 35.18Q174.27 34.18 174.31 32.25L174.46 24.36Q174.5 23.06 174.17 22.24Q173.84 21.42 173.18 21.03Q172.52 20.63 171.65 20.63Q170.71 20.63 169.62 21.06Q168.53 21.48 167.73 22.37Q166.92 23.27 166.78 24.58L164.91 24.4Q165.08 23.27 165.76 22.34Q166.44 21.41 167.42 20.72Q168.4 20.03 169.57 19.66Q170.75 19.3 171.93 19.3Q174.16 19.3 175.24 20.6Q176.32 21.89 176.28 24.12L176.16 32.57Q176.16 33.66 176.54 34.24Q176.93 34.81 177.67 34.81Q178.16 34.81 178.67 34.57Q179.17 34.33 179.51 33.85L180.28 34.72Q179.74 35.41 178.97 35.79Q178.2 36.18 177.27 36.18ZM168.43 36.18Q166.73 36.18 165.66 35.23Q164.58 34.28 164.58 32.72Q164.58 31.78 164.96 31Q165.34 30.22 166.23 29.58Q167.13 28.94 168.68 28.5L175.37 26.51L175.57 27.68L169.19 29.73Q167.54 30.26 166.99 30.93Q166.45 31.61 166.45 32.43Q166.45 33.58 167.21 34.14Q167.97 34.7 169.04 34.7Q170.35 34.7 171.79 33.87Q173.24 33.04 174.96 31.62L175.45 32.43Q173.77 34.01 172.02 35.09Q170.28 36.18 168.43 36.18ZM196.22 36V26.26Q196.22 23.69 195.05 22.25Q193.88 20.82 191.74 20.82Q190.61 20.82 189.37 21.28Q188.14 21.75 187.04 22.75Q185.95 23.75 185.16 25.37L184.43 24.54Q185.25 22.66 186.61 21.52Q187.97 20.38 189.51 19.86Q191.06 19.34 192.42 19.34Q195.02 19.34 196.57 21.02Q198.12 22.7 198.12 25.67V36ZM183.9 36V7.75L185.8 7.41V36ZM216.51 36.18Q215.12 36.18 214.31 35.18Q213.51 34.18 213.55 32.25L213.7 24.36Q213.74 23.06 213.41 22.24Q213.08 21.42 212.42 21.03Q211.76 20.63 210.89 20.63Q209.95 20.63 208.86 21.06Q207.77 21.48 206.97 22.37Q206.16 23.27 206.02 24.58L204.15 24.4Q204.32 23.27 205 22.34Q205.68 21.41 206.66 20.72Q207.64 20.03 208.81 19.66Q209.99 19.3 211.17 19.3Q213.4 19.3 214.48 20.6Q215.56 21.89 215.52 24.12L215.4 32.57Q215.4 33.66 215.78 34.24Q216.17 34.81 216.91 34.81Q217.4 34.81 217.91 34.57Q218.41 34.33 218.75 33.85L219.52 34.72Q218.98 35.41 218.21 35.79Q217.44 36.18 216.51 36.18ZM207.67 36.18Q205.97 36.18 204.9 35.23Q203.82 34.28 203.82 32.72Q203.82 31.78 204.2 31Q204.58 30.22 205.47 29.58Q206.37 28.94 207.92 28.5L214.61 26.51L214.81 27.68L208.43 29.73Q206.78 30.26 206.23 30.93Q205.69 31.61 205.69 32.43Q205.69 33.58 206.45 34.14Q207.21 34.7 208.28 34.7Q209.59 34.7 211.03 33.87Q212.48 33.04 214.2 31.62L214.69 32.43Q213.01 34.01 211.26 35.09Q209.52 36.18 207.67 36.18Z"/><path d="M67.71 54.91Q67.43 54.91 66.88 54.88Q66.33 54.84 65.8 54.76V53.79Q66.41 53.86 66.93 53.89Q67.44 53.92 67.85 53.92Q68.93 53.92 69.66 53.58Q70.39 53.25 70.75 52.62Q71.12 52 71.12 51.15Q71.12 49.83 70.26 49.14Q69.4 48.46 67.96 48.46H66.27V59H65V47.48H68.16Q69.44 47.48 70.4 47.88Q71.36 48.28 71.9 49.03Q72.44 49.79 72.44 50.86Q72.44 51.7 72.1 52.44Q71.77 53.17 71.15 53.73Q70.53 54.29 69.66 54.6Q68.79 54.91 67.71 54.91ZM80.05 59V54.8Q80.05 53.74 79.58 53.15Q79.11 52.55 78.24 52.55Q77.77 52.55 77.27 52.74Q76.77 52.92 76.33 53.31Q75.89 53.7 75.58 54.31L75.16 53.92Q75.56 53.12 76.15 52.62Q76.75 52.12 77.42 51.88Q78.08 51.65 78.71 51.65Q79.84 51.65 80.54 52.38Q81.24 53.11 81.24 54.39V59ZM74.76 59V46.67L75.94 46.46V59ZM87.08 59.15Q86.02 59.15 85.18 58.67Q84.35 58.19 83.87 57.36Q83.39 56.52 83.39 55.46Q83.39 54.34 83.9 53.47Q84.42 52.6 85.31 52.1Q86.21 51.6 87.34 51.6Q88.4 51.6 89.23 52.08Q90.05 52.55 90.53 53.38Q91.01 54.2 91.01 55.27Q91.01 56.39 90.51 57.27Q90 58.15 89.11 58.65Q88.23 59.15 87.08 59.15ZM87.24 58.3Q88.03 58.3 88.59 57.91Q89.15 57.51 89.45 56.85Q89.74 56.18 89.74 55.39Q89.74 54.49 89.4 53.83Q89.06 53.17 88.49 52.81Q87.91 52.45 87.17 52.45Q86.4 52.45 85.83 52.83Q85.27 53.22 84.96 53.87Q84.66 54.52 84.66 55.33Q84.66 56.23 85 56.9Q85.35 57.57 85.93 57.94Q86.52 58.3 87.24 58.3ZM95.83 59.12Q95.2 59.12 94.7 58.86Q94.19 58.61 93.91 58.11Q93.63 57.61 93.63 56.91V52.11L94.03 50.21L94.83 50.06V56.7Q94.83 57.45 95.18 57.84Q95.54 58.23 96.15 58.23Q96.53 58.23 96.91 58.09Q97.3 57.96 97.67 57.66L98.03 58.22Q97.53 58.69 96.96 58.91Q96.38 59.12 95.83 59.12ZM97.63 52.75 92.17 52.74 92.24 51.95 97.69 51.87ZM102.82 59.15Q101.75 59.15 100.91 58.67Q100.08 58.19 99.6 57.36Q99.12 56.52 99.12 55.46Q99.12 54.34 99.64 53.47Q100.15 52.6 101.05 52.1Q101.94 51.6 103.07 51.6Q104.13 51.6 104.96 52.08Q105.79 52.55 106.26 53.38Q106.74 54.2 106.74 55.27Q106.74 56.39 106.24 57.27Q105.73 58.15 104.85 58.65Q103.96 59.15 102.82 59.15ZM102.98 58.3Q103.76 58.3 104.32 57.91Q104.88 57.51 105.18 56.85Q105.47 56.18 105.47 55.39Q105.47 54.49 105.13 53.83Q104.8 53.17 104.22 52.81Q103.64 52.45 102.91 52.45Q102.14 52.45 101.57 52.83Q101 53.22 100.7 53.87Q100.39 54.52 100.39 55.33Q100.39 56.23 100.73 56.9Q101.08 57.57 101.66 57.94Q102.25 58.3 102.98 58.3ZM111.17 64.06Q110.29 64.06 109.6 63.8Q108.91 63.54 108.52 63.05Q108.13 62.57 108.13 61.92Q108.13 61.1 108.83 60.28Q109.54 59.47 110.99 58.86L111.34 59.26Q110.3 59.79 109.82 60.41Q109.33 61.03 109.33 61.68Q109.33 62.42 109.92 62.85Q110.51 63.27 111.46 63.27Q112.25 63.27 112.89 62.98Q113.53 62.68 113.9 62.17Q114.27 61.66 114.27 61.03Q114.27 60.47 113.99 60.21Q113.7 59.94 113.1 59.82Q112.51 59.69 111.55 59.59Q110.78 59.52 110.11 59.38Q109.45 59.24 109.05 58.94Q108.65 58.64 108.65 58.09Q108.65 57.66 108.85 57.33Q109.05 56.99 109.42 56.7Q109.79 56.41 110.31 56.13L110.76 56.56Q110.32 56.79 110 57.06Q109.68 57.33 109.68 57.71Q109.68 58.04 109.95 58.22Q110.22 58.4 110.78 58.49Q111.33 58.59 112.18 58.68Q113.14 58.78 113.88 58.95Q114.61 59.12 115.02 59.51Q115.44 59.9 115.44 60.67Q115.44 61.62 114.85 62.39Q114.27 63.16 113.3 63.61Q112.33 64.06 111.17 64.06ZM111.43 56.92Q110.58 56.92 109.93 56.58Q109.28 56.25 108.92 55.67Q108.56 55.09 108.56 54.35Q108.56 53.55 108.97 52.94Q109.38 52.32 110.08 51.97Q110.78 51.62 111.66 51.62Q112.93 51.62 113.72 52.33Q114.5 53.03 114.5 54.15Q114.5 54.94 114.11 55.57Q113.71 56.2 113.02 56.56Q112.32 56.92 111.43 56.92ZM111.6 56.12Q112.15 56.12 112.55 55.89Q112.95 55.66 113.17 55.25Q113.4 54.85 113.4 54.34Q113.4 53.49 112.86 52.96Q112.33 52.42 111.47 52.42Q110.68 52.42 110.18 52.92Q109.68 53.41 109.68 54.23Q109.68 54.77 109.93 55.2Q110.17 55.63 110.61 55.87Q111.04 56.12 111.6 56.12ZM112.89 52.66 112.71 52.06 115.59 51.87V52.66ZM117.28 59V51.85L118.27 51.64L118.47 53.49V59ZM118.26 54.44 117.97 54.01Q118.54 52.92 119.28 52.29Q120.02 51.66 120.95 51.66Q121.31 51.66 121.65 51.76Q121.98 51.86 122.21 52.06L121.72 53.06Q121.52 52.9 121.21 52.8Q120.91 52.71 120.6 52.71Q119.91 52.71 119.35 53.16Q118.78 53.6 118.26 54.44ZM128.82 59.1Q128.16 59.1 127.77 58.62Q127.39 58.14 127.4 57.23L127.47 53.92Q127.49 53.38 127.36 53.04Q127.23 52.7 126.98 52.53Q126.74 52.37 126.39 52.37Q126.02 52.37 125.6 52.54Q125.18 52.72 124.87 53.09Q124.57 53.45 124.5 54.03L123.34 53.91Q123.43 53.4 123.73 52.98Q124.03 52.56 124.48 52.25Q124.94 51.95 125.48 51.78Q126.02 51.62 126.58 51.62Q127.63 51.62 128.13 52.2Q128.63 52.79 128.61 53.78L128.58 57.46Q128.58 57.84 128.71 58.05Q128.84 58.27 129.08 58.27Q129.28 58.27 129.47 58.18Q129.66 58.09 129.8 57.91L130.2 58.48Q129.98 58.76 129.61 58.93Q129.24 59.1 128.82 59.1ZM124.95 59.1Q124.17 59.1 123.68 58.66Q123.19 58.21 123.19 57.49Q123.19 57.08 123.36 56.71Q123.54 56.34 123.96 56.05Q124.39 55.76 125.16 55.55L128.07 54.77L128.16 55.39L125.46 56.23Q124.8 56.45 124.58 56.73Q124.36 57.01 124.36 57.32Q124.36 57.76 124.66 57.98Q124.95 58.2 125.37 58.2Q125.9 58.2 126.53 57.85Q127.16 57.51 127.93 56.97L128.12 57.39Q127.37 58.11 126.58 58.61Q125.79 59.1 124.95 59.1ZM135.04 59.1Q134.14 59.1 133.43 58.69Q132.73 58.27 132.36 57.47L132.67 56.97Q133.04 57.61 133.61 57.93Q134.18 58.26 134.88 58.26Q135.66 58.26 136.25 57.89Q136.84 57.52 137.17 56.86Q137.51 56.21 137.51 55.33Q137.51 54.54 137.22 53.91Q136.94 53.28 136.41 52.91Q135.88 52.54 135.15 52.54Q134.5 52.54 133.84 52.88Q133.18 53.21 132.7 54.07L132.22 53.72Q132.81 52.68 133.61 52.17Q134.41 51.66 135.43 51.66Q136.45 51.66 137.2 52.12Q137.95 52.58 138.37 53.38Q138.79 54.17 138.79 55.19Q138.79 56.31 138.29 57.2Q137.79 58.08 136.95 58.59Q136.1 59.1 135.04 59.1ZM131.63 64.06V51.86L132.6 51.64L132.82 53.26V63.87ZM146.27 59V54.8Q146.27 53.74 145.8 53.15Q145.33 52.55 144.46 52.55Q143.99 52.55 143.49 52.74Q142.99 52.92 142.55 53.31Q142.11 53.7 141.8 54.31L141.38 53.92Q141.78 53.12 142.37 52.62Q142.97 52.12 143.64 51.88Q144.3 51.65 144.93 51.65Q146.06 51.65 146.76 52.38Q147.46 53.11 147.46 54.39V59ZM140.98 59V46.67L142.16 46.46V59ZM152.88 59.54 149.32 51.75H150.64L153.42 58.17ZM155.43 51.75H156.63L151.64 64.06H150.37L152.95 58.56Z"/><circle cx="103.50" cy="12.20" r="2.75" fill="#CE1C26"/></svg><span>Enter</span></button>
+</div>
+
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="top">
-  <a class="mark" href="#home" aria-label="Sattwik Raha Photography, home"><b>Sattwik Raha</b><small>Photography</small></a>
+  <a class="mark" href="#home" aria-label="Sattwik Raha Photography, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1.6 2 218.4 63" aria-hidden="true"><path d="M16.44 29.68Q16.44 28.1 15.73 27.01Q15.03 25.93 13.86 25.14Q12.69 24.34 11.28 23.71Q9.87 23.08 8.46 22.41Q7.06 21.74 5.89 20.91Q4.72 20.08 4.01 18.91Q3.3 17.73 3.3 16.05Q3.3 14.01 4.28 12.52Q5.25 11.03 7.01 10.2Q8.76 9.38 11.09 9.38Q12.84 9.38 14.57 9.83Q16.29 10.29 17.61 11.19L16.82 12.99Q15.65 12.03 14.04 11.48Q12.44 10.93 10.76 10.93Q8.95 10.93 7.7 11.57Q6.44 12.21 5.82 13.26Q5.2 14.31 5.2 15.62Q5.2 16.99 5.92 17.96Q6.64 18.93 7.81 19.65Q8.98 20.37 10.39 20.99Q11.8 21.62 13.21 22.31Q14.61 23.01 15.78 23.92Q16.95 24.83 17.67 26.12Q18.39 27.41 18.39 29.22Q18.39 31.42 17.36 33.03Q16.32 34.64 14.47 35.5Q12.62 36.36 10.14 36.36Q7.72 36.36 5.61 35.61Q3.51 34.86 2.11 33.54L3.17 31.88Q4.59 33.25 6.51 34Q8.43 34.76 10.5 34.76Q13.35 34.76 14.9 33.36Q16.44 31.97 16.44 29.68ZM35.63 36.18Q34.24 36.18 33.43 35.18Q32.63 34.18 32.67 32.25L32.82 24.36Q32.86 23.06 32.53 22.24Q32.2 21.42 31.54 21.03Q30.88 20.63 30.01 20.63Q29.07 20.63 27.98 21.06Q26.89 21.48 26.09 22.37Q25.28 23.27 25.14 24.58L23.27 24.4Q23.44 23.27 24.12 22.34Q24.8 21.41 25.78 20.72Q26.76 20.03 27.93 19.66Q29.11 19.3 30.29 19.3Q32.52 19.3 33.6 20.6Q34.68 21.89 34.64 24.12L34.52 32.57Q34.52 33.66 34.9 34.24Q35.29 34.81 36.03 34.81Q36.52 34.81 37.03 34.57Q37.53 34.33 37.87 33.85L38.64 34.72Q38.1 35.41 37.33 35.79Q36.56 36.18 35.63 36.18ZM26.79 36.18Q25.09 36.18 24.02 35.23Q22.94 34.28 22.94 32.72Q22.94 31.78 23.32 31Q23.7 30.22 24.59 29.58Q25.49 28.94 27.04 28.5L33.73 26.51L33.93 27.68L27.55 29.73Q25.9 30.26 25.35 30.93Q24.81 31.61 24.81 32.43Q24.81 33.58 25.57 34.14Q26.33 34.7 27.4 34.7Q28.71 34.7 30.15 33.87Q31.6 33.04 33.32 31.62L33.81 32.43Q32.13 34.01 30.38 35.09Q28.64 36.18 26.79 36.18ZM48.16 36.28Q46.76 36.28 45.67 35.7Q44.58 35.12 43.99 34.03Q43.4 32.93 43.4 31.38V20.38L44 16.06L45.34 15.83V31.08Q45.34 32.89 46.2 33.86Q47.07 34.84 48.64 34.84Q49.58 34.84 50.51 34.48Q51.45 34.13 52.33 33.35L52.95 34.34Q51.83 35.35 50.59 35.82Q49.35 36.28 48.16 36.28ZM52.15 21.47H39.9L40.01 20.06L52.22 19.95ZM63.32 36.28Q61.92 36.28 60.83 35.7Q59.74 35.12 59.15 34.03Q58.56 32.93 58.56 31.38V20.38L59.16 16.06L60.5 15.83V31.08Q60.5 32.89 61.36 33.86Q62.23 34.84 63.8 34.84Q64.74 34.84 65.67 34.48Q66.61 34.13 67.49 33.35L68.11 34.34Q66.99 35.35 65.75 35.82Q64.51 36.28 63.32 36.28ZM67.31 21.47H55.06L55.17 20.06L67.38 19.95ZM76.27 36 70.35 19.54H72.44L77.67 34.66H76.95L82.8 19.54H84.51L90.62 34.66L90.01 34.7L94.83 19.54H96.84L90.96 36H89.22L83.14 21.08H83.8L77.94 36ZM102.24 36V19.69L104.15 19.4V36ZM122.48 36 113.95 27.98H113.22V27.3L122.02 19.54H124.57V19.61L114.48 27.87L114.7 26.54L125.25 35.92V36ZM111.78 36V7.71L113.64 7.41V36ZM140.05 36V9.68H146.85Q149.45 9.68 151.33 10.47Q153.21 11.27 154.23 12.7Q155.25 14.14 155.25 16.13Q155.25 17.81 154.51 19.3Q153.77 20.79 152.51 21.95Q151.26 23.1 149.64 23.75Q148.02 24.4 146.22 24.4H140.85V22.87H146.45Q148.24 22.87 149.76 22Q151.29 21.13 152.23 19.65Q153.18 18.18 153.18 16.44Q153.18 14.06 151.51 12.64Q149.84 11.23 146.69 11.23H142.04V36ZM160.24 36.33Q158.68 36.33 157.42 35.8Q156.16 35.27 154.93 34.08Q153.69 32.88 152.21 30.87L147.05 23.79L148.71 23.21L154.13 30.12Q155.54 31.91 156.65 32.94Q157.76 33.97 158.77 34.4Q159.78 34.83 160.87 34.83Q161.27 34.83 161.81 34.78Q162.34 34.72 162.92 34.56L163.35 35.81Q162.45 36.09 161.69 36.21Q160.94 36.33 160.24 36.33ZM177.27 36.18Q175.88 36.18 175.07 35.18Q174.27 34.18 174.31 32.25L174.46 24.36Q174.5 23.06 174.17 22.24Q173.84 21.42 173.18 21.03Q172.52 20.63 171.65 20.63Q170.71 20.63 169.62 21.06Q168.53 21.48 167.73 22.37Q166.92 23.27 166.78 24.58L164.91 24.4Q165.08 23.27 165.76 22.34Q166.44 21.41 167.42 20.72Q168.4 20.03 169.57 19.66Q170.75 19.3 171.93 19.3Q174.16 19.3 175.24 20.6Q176.32 21.89 176.28 24.12L176.16 32.57Q176.16 33.66 176.54 34.24Q176.93 34.81 177.67 34.81Q178.16 34.81 178.67 34.57Q179.17 34.33 179.51 33.85L180.28 34.72Q179.74 35.41 178.97 35.79Q178.2 36.18 177.27 36.18ZM168.43 36.18Q166.73 36.18 165.66 35.23Q164.58 34.28 164.58 32.72Q164.58 31.78 164.96 31Q165.34 30.22 166.23 29.58Q167.13 28.94 168.68 28.5L175.37 26.51L175.57 27.68L169.19 29.73Q167.54 30.26 166.99 30.93Q166.45 31.61 166.45 32.43Q166.45 33.58 167.21 34.14Q167.97 34.7 169.04 34.7Q170.35 34.7 171.79 33.87Q173.24 33.04 174.96 31.62L175.45 32.43Q173.77 34.01 172.02 35.09Q170.28 36.18 168.43 36.18ZM196.22 36V26.26Q196.22 23.69 195.05 22.25Q193.88 20.82 191.74 20.82Q190.61 20.82 189.37 21.28Q188.14 21.75 187.04 22.75Q185.95 23.75 185.16 25.37L184.43 24.54Q185.25 22.66 186.61 21.52Q187.97 20.38 189.51 19.86Q191.06 19.34 192.42 19.34Q195.02 19.34 196.57 21.02Q198.12 22.7 198.12 25.67V36ZM183.9 36V7.75L185.8 7.41V36ZM216.51 36.18Q215.12 36.18 214.31 35.18Q213.51 34.18 213.55 32.25L213.7 24.36Q213.74 23.06 213.41 22.24Q213.08 21.42 212.42 21.03Q211.76 20.63 210.89 20.63Q209.95 20.63 208.86 21.06Q207.77 21.48 206.97 22.37Q206.16 23.27 206.02 24.58L204.15 24.4Q204.32 23.27 205 22.34Q205.68 21.41 206.66 20.72Q207.64 20.03 208.81 19.66Q209.99 19.3 211.17 19.3Q213.4 19.3 214.48 20.6Q215.56 21.89 215.52 24.12L215.4 32.57Q215.4 33.66 215.78 34.24Q216.17 34.81 216.91 34.81Q217.4 34.81 217.91 34.57Q218.41 34.33 218.75 33.85L219.52 34.72Q218.98 35.41 218.21 35.79Q217.44 36.18 216.51 36.18ZM207.67 36.18Q205.97 36.18 204.9 35.23Q203.82 34.28 203.82 32.72Q203.82 31.78 204.2 31Q204.58 30.22 205.47 29.58Q206.37 28.94 207.92 28.5L214.61 26.51L214.81 27.68L208.43 29.73Q206.78 30.26 206.23 30.93Q205.69 31.61 205.69 32.43Q205.69 33.58 206.45 34.14Q207.21 34.7 208.28 34.7Q209.59 34.7 211.03 33.87Q212.48 33.04 214.2 31.62L214.69 32.43Q213.01 34.01 211.26 35.09Q209.52 36.18 207.67 36.18Z"/><path d="M67.71 54.91Q67.43 54.91 66.88 54.88Q66.33 54.84 65.8 54.76V53.79Q66.41 53.86 66.93 53.89Q67.44 53.92 67.85 53.92Q68.93 53.92 69.66 53.58Q70.39 53.25 70.75 52.62Q71.12 52 71.12 51.15Q71.12 49.83 70.26 49.14Q69.4 48.46 67.96 48.46H66.27V59H65V47.48H68.16Q69.44 47.48 70.4 47.88Q71.36 48.28 71.9 49.03Q72.44 49.79 72.44 50.86Q72.44 51.7 72.1 52.44Q71.77 53.17 71.15 53.73Q70.53 54.29 69.66 54.6Q68.79 54.91 67.71 54.91ZM80.05 59V54.8Q80.05 53.74 79.58 53.15Q79.11 52.55 78.24 52.55Q77.77 52.55 77.27 52.74Q76.77 52.92 76.33 53.31Q75.89 53.7 75.58 54.31L75.16 53.92Q75.56 53.12 76.15 52.62Q76.75 52.12 77.42 51.88Q78.08 51.65 78.71 51.65Q79.84 51.65 80.54 52.38Q81.24 53.11 81.24 54.39V59ZM74.76 59V46.67L75.94 46.46V59ZM87.08 59.15Q86.02 59.15 85.18 58.67Q84.35 58.19 83.87 57.36Q83.39 56.52 83.39 55.46Q83.39 54.34 83.9 53.47Q84.42 52.6 85.31 52.1Q86.21 51.6 87.34 51.6Q88.4 51.6 89.23 52.08Q90.05 52.55 90.53 53.38Q91.01 54.2 91.01 55.27Q91.01 56.39 90.51 57.27Q90 58.15 89.11 58.65Q88.23 59.15 87.08 59.15ZM87.24 58.3Q88.03 58.3 88.59 57.91Q89.15 57.51 89.45 56.85Q89.74 56.18 89.74 55.39Q89.74 54.49 89.4 53.83Q89.06 53.17 88.49 52.81Q87.91 52.45 87.17 52.45Q86.4 52.45 85.83 52.83Q85.27 53.22 84.96 53.87Q84.66 54.52 84.66 55.33Q84.66 56.23 85 56.9Q85.35 57.57 85.93 57.94Q86.52 58.3 87.24 58.3ZM95.83 59.12Q95.2 59.12 94.7 58.86Q94.19 58.61 93.91 58.11Q93.63 57.61 93.63 56.91V52.11L94.03 50.21L94.83 50.06V56.7Q94.83 57.45 95.18 57.84Q95.54 58.23 96.15 58.23Q96.53 58.23 96.91 58.09Q97.3 57.96 97.67 57.66L98.03 58.22Q97.53 58.69 96.96 58.91Q96.38 59.12 95.83 59.12ZM97.63 52.75 92.17 52.74 92.24 51.95 97.69 51.87ZM102.82 59.15Q101.75 59.15 100.91 58.67Q100.08 58.19 99.6 57.36Q99.12 56.52 99.12 55.46Q99.12 54.34 99.64 53.47Q100.15 52.6 101.05 52.1Q101.94 51.6 103.07 51.6Q104.13 51.6 104.96 52.08Q105.79 52.55 106.26 53.38Q106.74 54.2 106.74 55.27Q106.74 56.39 106.24 57.27Q105.73 58.15 104.85 58.65Q103.96 59.15 102.82 59.15ZM102.98 58.3Q103.76 58.3 104.32 57.91Q104.88 57.51 105.18 56.85Q105.47 56.18 105.47 55.39Q105.47 54.49 105.13 53.83Q104.8 53.17 104.22 52.81Q103.64 52.45 102.91 52.45Q102.14 52.45 101.57 52.83Q101 53.22 100.7 53.87Q100.39 54.52 100.39 55.33Q100.39 56.23 100.73 56.9Q101.08 57.57 101.66 57.94Q102.25 58.3 102.98 58.3ZM111.17 64.06Q110.29 64.06 109.6 63.8Q108.91 63.54 108.52 63.05Q108.13 62.57 108.13 61.92Q108.13 61.1 108.83 60.28Q109.54 59.47 110.99 58.86L111.34 59.26Q110.3 59.79 109.82 60.41Q109.33 61.03 109.33 61.68Q109.33 62.42 109.92 62.85Q110.51 63.27 111.46 63.27Q112.25 63.27 112.89 62.98Q113.53 62.68 113.9 62.17Q114.27 61.66 114.27 61.03Q114.27 60.47 113.99 60.21Q113.7 59.94 113.1 59.82Q112.51 59.69 111.55 59.59Q110.78 59.52 110.11 59.38Q109.45 59.24 109.05 58.94Q108.65 58.64 108.65 58.09Q108.65 57.66 108.85 57.33Q109.05 56.99 109.42 56.7Q109.79 56.41 110.31 56.13L110.76 56.56Q110.32 56.79 110 57.06Q109.68 57.33 109.68 57.71Q109.68 58.04 109.95 58.22Q110.22 58.4 110.78 58.49Q111.33 58.59 112.18 58.68Q113.14 58.78 113.88 58.95Q114.61 59.12 115.02 59.51Q115.44 59.9 115.44 60.67Q115.44 61.62 114.85 62.39Q114.27 63.16 113.3 63.61Q112.33 64.06 111.17 64.06ZM111.43 56.92Q110.58 56.92 109.93 56.58Q109.28 56.25 108.92 55.67Q108.56 55.09 108.56 54.35Q108.56 53.55 108.97 52.94Q109.38 52.32 110.08 51.97Q110.78 51.62 111.66 51.62Q112.93 51.62 113.72 52.33Q114.5 53.03 114.5 54.15Q114.5 54.94 114.11 55.57Q113.71 56.2 113.02 56.56Q112.32 56.92 111.43 56.92ZM111.6 56.12Q112.15 56.12 112.55 55.89Q112.95 55.66 113.17 55.25Q113.4 54.85 113.4 54.34Q113.4 53.49 112.86 52.96Q112.33 52.42 111.47 52.42Q110.68 52.42 110.18 52.92Q109.68 53.41 109.68 54.23Q109.68 54.77 109.93 55.2Q110.17 55.63 110.61 55.87Q111.04 56.12 111.6 56.12ZM112.89 52.66 112.71 52.06 115.59 51.87V52.66ZM117.28 59V51.85L118.27 51.64L118.47 53.49V59ZM118.26 54.44 117.97 54.01Q118.54 52.92 119.28 52.29Q120.02 51.66 120.95 51.66Q121.31 51.66 121.65 51.76Q121.98 51.86 122.21 52.06L121.72 53.06Q121.52 52.9 121.21 52.8Q120.91 52.71 120.6 52.71Q119.91 52.71 119.35 53.16Q118.78 53.6 118.26 54.44ZM128.82 59.1Q128.16 59.1 127.77 58.62Q127.39 58.14 127.4 57.23L127.47 53.92Q127.49 53.38 127.36 53.04Q127.23 52.7 126.98 52.53Q126.74 52.37 126.39 52.37Q126.02 52.37 125.6 52.54Q125.18 52.72 124.87 53.09Q124.57 53.45 124.5 54.03L123.34 53.91Q123.43 53.4 123.73 52.98Q124.03 52.56 124.48 52.25Q124.94 51.95 125.48 51.78Q126.02 51.62 126.58 51.62Q127.63 51.62 128.13 52.2Q128.63 52.79 128.61 53.78L128.58 57.46Q128.58 57.84 128.71 58.05Q128.84 58.27 129.08 58.27Q129.28 58.27 129.47 58.18Q129.66 58.09 129.8 57.91L130.2 58.48Q129.98 58.76 129.61 58.93Q129.24 59.1 128.82 59.1ZM124.95 59.1Q124.17 59.1 123.68 58.66Q123.19 58.21 123.19 57.49Q123.19 57.08 123.36 56.71Q123.54 56.34 123.96 56.05Q124.39 55.76 125.16 55.55L128.07 54.77L128.16 55.39L125.46 56.23Q124.8 56.45 124.58 56.73Q124.36 57.01 124.36 57.32Q124.36 57.76 124.66 57.98Q124.95 58.2 125.37 58.2Q125.9 58.2 126.53 57.85Q127.16 57.51 127.93 56.97L128.12 57.39Q127.37 58.11 126.58 58.61Q125.79 59.1 124.95 59.1ZM135.04 59.1Q134.14 59.1 133.43 58.69Q132.73 58.27 132.36 57.47L132.67 56.97Q133.04 57.61 133.61 57.93Q134.18 58.26 134.88 58.26Q135.66 58.26 136.25 57.89Q136.84 57.52 137.17 56.86Q137.51 56.21 137.51 55.33Q137.51 54.54 137.22 53.91Q136.94 53.28 136.41 52.91Q135.88 52.54 135.15 52.54Q134.5 52.54 133.84 52.88Q133.18 53.21 132.7 54.07L132.22 53.72Q132.81 52.68 133.61 52.17Q134.41 51.66 135.43 51.66Q136.45 51.66 137.2 52.12Q137.95 52.58 138.37 53.38Q138.79 54.17 138.79 55.19Q138.79 56.31 138.29 57.2Q137.79 58.08 136.95 58.59Q136.1 59.1 135.04 59.1ZM131.63 64.06V51.86L132.6 51.64L132.82 53.26V63.87ZM146.27 59V54.8Q146.27 53.74 145.8 53.15Q145.33 52.55 144.46 52.55Q143.99 52.55 143.49 52.74Q142.99 52.92 142.55 53.31Q142.11 53.7 141.8 54.31L141.38 53.92Q141.78 53.12 142.37 52.62Q142.97 52.12 143.64 51.88Q144.3 51.65 144.93 51.65Q146.06 51.65 146.76 52.38Q147.46 53.11 147.46 54.39V59ZM140.98 59V46.67L142.16 46.46V59ZM152.88 59.54 149.32 51.75H150.64L153.42 58.17ZM155.43 51.75H156.63L151.64 64.06H150.37L152.95 58.56Z"/><circle cx="103.50" cy="12.20" r="2.75" fill="#CE1C26"/></svg></a>
   <nav id="nav" aria-label="Main">
     <div>
       <a href="#home">Home</a>
@@ -71,41 +103,89 @@
 <main id="main" tabindex="-1">
 
 <!-- ==================== HOME ==================== -->
-<section class="view" data-view="home">
-  <div class="hero">
-    <img src="images/hero-home.jpg" width="1620" height="1080" fetchpriority="high" style="--p:50% 10%;--m:1.34;--mp:30% 0" alt="Groom in a white topor drawing the red sari over his bride’s head">
+<section class="view home" data-view="home">
+  <div class="hero tall">
+    <img src="images/hero-home.jpg" width="1620" height="1080" style="--p:50% 10%;--m:1.34;--mp:30% 0" alt="Groom in a white topor drawing the red sari over his bride’s head">
     <div class="in">
-      <p class="s cats"><a href="#wedding">Wedding</a><a href="#pre-wedding">Pre-wedding</a><a href="#portraits">Portraits</a><a href="#fashion">Fashion</a></p>
+      <p class="cats"><a href="#wedding">Wedding</a><a href="#pre-wedding">Pre-wedding</a><a href="#portraits">Portraits</a><a href="#fashion">Fashion</a></p>
       <hr>
       <h1 tabindex="-1"><span>For the</span> <span>moments</span> <span>that become</span> <span>memories</span></h1>
       <hr>
-      <p class="s">Stories in frames</p>
+      <p>Stories in frames</p>
       <a class="btn" href="#gallery">Explore gallery <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
     </div>
   </div>
 
-  <div class="title"><h2>Wedding</h2><p class="s">Rituals, emotions and forever bonds</p></div>
-  <div class="wide strip" style="--h:188;grid-template-columns:254fr 228fr 249fr 222fr">
-    <a href="#wedding"><img src="images/wedding-behind-the-leaf.jpg" width="1005" height="668" loading="lazy" style="--p:50% 30%" alt="Bride with hennaed hands hiding one eye behind a betel leaf"></a>
-    <a href="#wedding"><img src="images/wedding-puffed-rice.jpg" width="1041" height="1302" loading="lazy" style="--p:50% 34%" alt="Puffed rice pouring from a red tray in the bride’s hands"></a>
-    <a href="#wedding"><img src="images/wedding-side-by-side.jpg" width="1005" height="668" loading="lazy" style="--p:80% 30%" alt="Groom in a red checked turban leaning in behind his bride, who wears a white mukut and gold jewellery"></a>
-    <a href="#wedding"><img src="images/wedding-bangles.jpg" width="1344" height="896" loading="lazy" style="--p:72% 40%" alt="Bride’s arm stacked with gold and red bangles in warm light"></a>
+  <div class="lede">
+    <p>Natural expressions, honest moments and timeless frames that you can relive for years to come.</p>
+    <a class="btn" href="#about">About Sattwik <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
   </div>
 
-  <div class="title" style="--l:110"><h2>Pre-wedding</h2><p class="s">Candid, natural and true to you</p></div>
-  <div class="wide strip three" style="--h:171;grid-template-columns:328fr 288fr 342fr">
-    <a href="#pre-wedding"><img src="images/pre-wedding-tram.jpg" width="1006" height="669" loading="lazy" style="--p:50% 62%" alt="Couple walking beside a blue and white Kolkata tram"></a>
-    <a href="#pre-wedding"><img src="images/pre-wedding-pink-wall.jpg" width="1006" height="669" loading="lazy" style="--p:50% 40%" alt="Couple in red embracing against a pink wall"></a>
-    <a href="#pre-wedding"><img src="images/pre-wedding-sunset.jpg" width="1006" height="669" loading="lazy" style="--p:50% 45%" alt="Silhouettes of a couple with the setting sun between them"></a>
+  <!-- Each .row is one line of photos. Its shape is set by --r, the width of a photo divided by its height -->
+  <div class="title"><h2><span>Wedding</span></h2><p>Rituals, emotions and forever bonds</p></div>
+  <div class="rows">
+    <div class="row">
+      <a href="#wedding" style="--r:1.5"><img src="images/wedding-mukut.jpg" width="1080" height="720" loading="lazy" alt="Bride in a white mukut and gold nose ring glancing up in low golden light"></a>
+      <a href="#wedding" style="--r:.8;--p:50% 30%"><img src="images/wedding-betel-leaf.jpg" width="1041" height="1302" loading="lazy" alt="Bride in red and gold holding a betel leaf beside her face"></a>
+    </div>
+    <div class="row three">
+      <a href="#wedding" style="--r:1.5"><img src="images/wedding-behind-the-leaf.jpg" width="1005" height="668" loading="lazy" alt="Bride with hennaed hands hiding one eye behind a betel leaf"></a>
+      <a href="#wedding" style="--r:1.5"><img src="images/wedding-side-by-side.jpg" width="1005" height="668" loading="lazy" alt="Groom in a red checked turban leaning in behind his bride, who wears a white mukut and gold jewellery"></a>
+      <a href="#wedding" style="--r:1.5"><img src="images/wedding-hands-joined.jpg" width="1080" height="720" loading="lazy" alt="Bride’s and groom’s hands joined over white flowers and red cloth"></a>
+    </div>
+    <div class="row">
+      <a href="#wedding" style="--r:.8"><img src="images/wedding-puffed-rice.jpg" width="1041" height="1302" loading="lazy" alt="Puffed rice pouring from a red tray in the bride’s hands"></a>
+      <a href="#wedding" style="--r:1.5"><img src="images/wedding-bangles.jpg" width="1344" height="896" loading="lazy" alt="Bride’s arm stacked with gold and red bangles in warm light"></a>
+    </div>
   </div>
+  <p class="all"><a class="btn" href="#wedding">See all wedding photos <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></p>
 
-  <div class="title" style="--l:125"><h2>Portraits</h2><p class="s">People, personalities and real expressions</p></div>
-  <div class="wide strip" style="--h:147;grid-template-columns:245fr 230fr 237fr 239fr">
-    <a href="#portraits"><img src="images/portrait-over-the-shoulder.jpg" width="932" height="669" loading="lazy" style="--p:90% 12%" alt="Woman in a yellow sari looking over her shoulder, green leaves behind her"></a>
-    <a href="#portraits"><img src="images/portrait-window-light.jpg" width="1005" height="669" loading="lazy" style="--p:50% 10%" alt="Black and white portrait of a man in a waistcoat, one hand at his temple, tall windows behind him"></a>
-    <a href="#portraits"><img src="images/portrait-parasol.jpg" width="1006" height="669" loading="lazy" style="--p:60% 20%" alt="Woman under a lace parasol, its pattern in shadow across her face"></a>
-    <a href="#portraits"><img src="images/portrait-lamplight.jpg" width="1067" height="1600" loading="lazy" style="--p:50% 52%" alt="Black and white portrait of a man in a pale jacket looking up at a lamp"></a>
+  <div class="title"><h2><span>Pre-wedding</span></h2><p>Candid, natural and true to you</p></div>
+  <div class="rows">
+    <div class="row">
+      <a href="#pre-wedding" style="--r:1.9;--p:50% 38%"><img src="images/pre-wedding-alpana.jpg" width="1344" height="896" loading="lazy" alt="Couple in red and white sitting on a floor painted with alpana, seen from above"></a>
+    </div>
+    <div class="row three up">
+      <a href="#pre-wedding" style="--r:.75"><img src="images/pre-wedding-yellow-door.jpg" width="1200" height="1600" loading="lazy" alt="Couple in red and gold in a yellow doorway, seen through an iron railing"></a>
+      <a href="#pre-wedding" style="--r:.75"><img src="images/pre-wedding-silhouette.jpg" width="1200" height="1600" loading="lazy" alt="Black and white silhouette of a couple facing each other, her sari falling over the wall"></a>
+      <a href="#pre-wedding" style="--r:.75"><img src="images/pre-wedding-stone-steps.jpg" width="1200" height="1600" loading="lazy" alt="Couple sitting on old stone steps, he in white and she in a black sari"></a>
+    </div>
+    <div class="row three">
+      <a href="#pre-wedding" style="--r:1.5"><img src="images/pre-wedding-tram.jpg" width="1006" height="669" loading="lazy" alt="Couple walking beside a blue and white Kolkata tram"></a>
+      <a href="#pre-wedding" style="--r:1.5"><img src="images/pre-wedding-pink-wall.jpg" width="1006" height="669" loading="lazy" alt="Couple in red embracing against a pink wall"></a>
+      <a href="#pre-wedding" style="--r:1.5"><img src="images/pre-wedding-sunset.jpg" width="1006" height="669" loading="lazy" alt="Silhouettes of a couple with the setting sun between them"></a>
+    </div>
   </div>
+  <p class="all"><a class="btn" href="#pre-wedding">See all pre-wedding photos <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></p>
+
+  <div class="title"><h2><span>Portraits</span></h2><p>People, personalities and real expressions</p></div>
+  <div class="rows">
+    <div class="row">
+      <a href="#portraits" style="--r:.9;--p:50% 16%"><img src="images/portrait-yellow-sari.jpg" width="1006" height="1508" loading="lazy" alt="Woman with curly hair smiling in a yellow sari against green leaves"></a>
+      <a href="#portraits" style="--r:.9;--p:50% 52%"><img src="images/portrait-lamplight.jpg" width="1067" height="1600" loading="lazy" alt="Black and white portrait of a man in a pale jacket looking up at a lamp"></a>
+    </div>
+    <div class="row three">
+      <a href="#portraits" style="--r:1.5;--p:80% 40%"><img src="images/portrait-over-the-shoulder.jpg" width="932" height="669" loading="lazy" alt="Woman in a yellow sari looking over her shoulder, green leaves behind her"></a>
+      <a href="#portraits" style="--r:1.5"><img src="images/portrait-window-light.jpg" width="1005" height="669" loading="lazy" alt="Black and white portrait of a man in a waistcoat, one hand at his temple, tall windows behind him"></a>
+      <a href="#portraits" style="--r:1.5"><img src="images/portrait-parasol.jpg" width="1006" height="669" loading="lazy" alt="Woman under a lace parasol, its pattern in shadow across her face"></a>
+    </div>
+  </div>
+  <p class="all"><a class="btn" href="#portraits">See all portraits <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></p>
+
+  <div class="title"><h2><span>Fashion</span></h2><p>Stories in style</p></div>
+  <a class="bleed" href="#fashion"><img src="images/banner-fashion.jpg" width="2600" height="1221" loading="lazy" alt="Model in bridal gold and red looking out from under her veil"></a>
+  <div class="rows">
+    <div class="row">
+      <a href="#fashion" style="--r:1.5"><img src="images/fashion-white-jacket.jpg" width="1080" height="720" loading="lazy" alt="Man in a white jacket turning against a dark studio backdrop"></a>
+      <a href="#fashion" style="--r:.8;--p:50% 10%"><img src="images/fashion-gold-lehenga.jpg" width="932" height="1224" loading="lazy" alt="Woman in a gold lehenga against a pale wooden wall, a second figure in shadow"></a>
+    </div>
+    <div class="row three up">
+      <a href="#fashion" style="--r:.8"><img src="images/fashion-black-and-red.jpg" width="1080" height="1350" loading="lazy" alt="Model in large earrings and a black and red embroidered sari, one hand at her chest"></a>
+      <a href="#fashion" style="--r:.8;--p:50% 20%"><img src="images/fashion-pink-top.jpg" width="865" height="1296" loading="lazy" alt="Model in a pale pink top and black trousers, one hand in her curly hair"></a>
+      <a href="#fashion" style="--r:.8"><img src="images/fashion-brass-pot.jpg" width="1080" height="1350" loading="lazy" alt="Model in a gold blouse and cream sari holding a small brass pot"></a>
+    </div>
+  </div>
+  <p class="all"><a class="btn" href="#fashion">See all fashion photos <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></p>
 
   <div class="end">
     <h2>Let’s tell your story.</h2>
@@ -118,28 +198,27 @@
   <div class="hero" style="--h:31vw">
     <img src="images/hero-gallery.jpg" width="1620" height="1080" loading="lazy" style="--p:50% 8%;--mp:60% 0" alt="Bride in a white mukut and gold nose ring glancing down in low golden light">
     <div class="in">
-      <p class="eye">Gallery</p>
+      <p>Gallery</p>
       <hr>
-      <h1 tabindex="-1" class="big"><span>Explore</span> <span>our work</span></h1>
-      <p class="s two">Stories through people,<br>places and emotions.</p>
+      <h1 tabindex="-1"><span>Explore</span> <span>our work</span></h1>
+      <p>Stories through people,<br>places and emotions.</p>
     </div>
   </div>
-  <div class="title roomy" style="--l:117"><h2 class="airy">Our gallery</h2><p class="s wider">Browse by categories</p></div>
+  <div class="title"><h2><span>Our gallery</span></h2><p>Browse by categories</p></div>
   <div class="wide cards">
-    <a class="card" href="#pre-wedding"><img src="images/pre-wedding-stone-steps.jpg" width="1200" height="1600" loading="lazy" style="--p:50% 6%" alt="Couple sitting on old stone steps, he in white and she in a black sari"><div><h3>Pre-wedding</h3><p class="s">Capturing your story before the big day</p></div></a>
-    <a class="card" href="#wedding"><img src="images/wedding-laughing-bride.jpg" width="1006" height="669" loading="lazy" style="--p:100% 40%" alt="Bride laughing behind her hennaed hand"><div><h3>Wedding</h3><p class="s">The people, the rituals, the emotions</p></div></a>
-    <a class="card" href="#portraits"><img src="images/portrait-yellow-sari.jpg" width="1006" height="1508" loading="lazy" style="--p:50% 6%" alt="Woman with curly hair smiling in a yellow sari against green leaves"><div><h3>Portraits</h3><p class="s">People, personalities and real expressions</p></div></a>
-    <a class="card" href="#fashion"><img src="images/fashion-black-and-red.jpg" width="1080" height="1350" loading="lazy" style="--p:50% 2%" alt="Model in large earrings and a black and red embroidered sari, one hand at her chest"><div><h3>Fashion</h3><p class="s">Stories in style</p></div></a>
+    <a class="card" href="#pre-wedding"><img src="images/pre-wedding-stone-steps.jpg" width="1200" height="1600" loading="lazy" style="--p:50% 6%" alt="Couple sitting on old stone steps, he in white and she in a black sari"><div><h3>Pre-wedding</h3><p>Capturing your story before the big day</p></div></a>
+    <a class="card" href="#wedding"><img src="images/wedding-laughing-bride.jpg" width="1006" height="669" loading="lazy" style="--p:100% 40%" alt="Bride laughing behind her hennaed hand"><div><h3>Wedding</h3><p>The people, the rituals, the emotions</p></div></a>
+    <a class="card" href="#portraits"><img src="images/portrait-yellow-sari.jpg" width="1006" height="1508" loading="lazy" style="--p:50% 6%" alt="Woman with curly hair smiling in a yellow sari against green leaves"><div><h3>Portraits</h3><p>People, personalities and real expressions</p></div></a>
+    <a class="card" href="#fashion"><img src="images/fashion-black-and-red.jpg" width="1080" height="1350" loading="lazy" style="--p:50% 2%" alt="Model in large earrings and a black and red embroidered sari, one hand at her chest"><div><h3>Fashion</h3><p>Stories in style</p></div></a>
   </div>
-  <div class="end more"><a class="btn big" href="#full-gallery">View full gallery <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  <div class="more"><a class="btn" href="#full-gallery">View full gallery <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
 </section>
 
 <!-- ==================== CATEGORY PAGES ====================
-     Each .row is one line of photos. --r is the shape of a photo (width divided by height).
      data-cap is the caption shown when the photo is opened. -->
 <section class="view" data-view="wedding" data-title="Wedding" hidden>
-  <nav class="s crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Wedding</span></nav>
-  <div class="title page"><h1 tabindex="-1">Wedding</h1><p class="s">Stories of love, people and celebrations</p></div>
+  <nav class="crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Wedding</span></nav>
+  <div class="title page"><h1 tabindex="-1"><span>Wedding</span></h1><p>Stories of love, people and celebrations</p></div>
   <div class="wide mosaic">
     <div class="row">
       <button type="button" style="--r:1.5" data-cap="The veil"><img src="images/wedding-veil.jpg" width="1080" height="720" loading="lazy" alt="Groom in a white topor drawing the red sari over his bride’s head, sindoor in her parting"></button>
@@ -197,12 +276,12 @@
       <button type="button" style="--r:1.504" data-cap="Gachkouto"><img src="images/wedding-gachkouto.jpg" width="1006" height="669" loading="lazy" alt="A bride’s hennaed hands holding a painted gachkouto in her lap"></button>
     </div>
   </div>
-  <div class="title plan"><h2>Plan Your Wedding Shoot</h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  <div class="title plan"><h2><span>Plan your wedding shoot</span></h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
 </section>
 
 <section class="view" data-view="pre-wedding" data-title="Pre-wedding" hidden>
-  <nav class="s crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Pre-wedding</span></nav>
-  <div class="title page"><h1 tabindex="-1">Pre-wedding</h1><p class="s">Candid, natural and true to you</p></div>
+  <nav class="crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Pre-wedding</span></nav>
+  <div class="title page"><h1 tabindex="-1"><span>Pre-wedding</span></h1><p>Candid, natural and true to you</p></div>
   <div class="wide mosaic">
     <div class="row">
       <button type="button" style="--r:1.5" data-cap="Open field"><img src="images/pre-wedding-field.jpg" width="1344" height="896" loading="lazy" alt="Man kissing a woman’s forehead in an open field on a hazy evening"></button>
@@ -240,12 +319,12 @@
       <button type="button" style="--r:1.9;--p:50% 40%" data-cap="Doorway"><img src="images/pre-wedding-doorway.jpg" width="1006" height="670" loading="lazy" alt="Couple with foreheads together in a doorway, bright light behind them"></button>
     </div>
   </div>
-  <div class="title plan"><h2>Plan Your Pre-Wedding Shoot</h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  <div class="title plan"><h2><span>Plan your pre-wedding shoot</span></h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
 </section>
 
 <section class="view" data-view="portraits" data-title="Portraits" hidden>
-  <nav class="s crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Portraits</span></nav>
-  <div class="title page"><h1 tabindex="-1">Portraits</h1><p class="s">People, personalities and real expressions</p></div>
+  <nav class="crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Portraits</span></nav>
+  <div class="title page"><h1 tabindex="-1"><span>Portraits</span></h1><p>People, personalities and real expressions</p></div>
   <div class="wide mosaic">
     <div class="row">
       <button type="button" style="--r:1.393" data-cap="Over the shoulder"><img src="images/portrait-over-the-shoulder.jpg" width="932" height="669" loading="lazy" alt="Woman in a yellow sari looking over her shoulder, green leaves behind her"></button>
@@ -275,12 +354,12 @@
       <button type="button" style="--r:0.799" data-cap="Holi, in profile"><img src="images/portrait-holi-profile.jpg" width="1038" height="1299" loading="lazy" alt="Profile of a woman with pink and purple Holi colour across her cheek"></button>
     </div>
   </div>
-  <div class="title plan"><h2>Plan Your Portrait Shoot</h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  <div class="title plan"><h2><span>Plan your portrait shoot</span></h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
 </section>
 
 <section class="view" data-view="fashion" data-title="Fashion" hidden>
-  <nav class="s crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Fashion</span></nav>
-  <div class="title page"><h1 tabindex="-1">Fashion</h1><p class="s">Stories in style</p></div>
+  <nav class="crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Fashion</span></nav>
+  <div class="title page"><h1 tabindex="-1"><span>Fashion</span></h1><p>Stories in style</p></div>
   <div class="wide mosaic">
     <div class="row">
       <button type="button" style="--r:1.5" data-cap="White jacket"><img src="images/fashion-white-jacket.jpg" width="1080" height="720" loading="lazy" alt="Man in a white jacket turning against a dark studio backdrop"></button>
@@ -311,33 +390,33 @@
       <button type="button" style="--r:0.8" data-cap="Engine room"><img src="images/fashion-engine-room.jpg" width="960" height="1200" loading="lazy" alt="Man in a vest and jeans with a coil of cable beside an old engine"></button>
     </div>
   </div>
-  <div class="title plan"><h2>Plan Your Fashion Shoot</h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  <div class="title plan"><h2><span>Plan your fashion shoot</span></h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
 </section>
 
 <!-- ==================== FULL GALLERY ====================
      Filled by script.js with every photo from the four pages above -->
 <section class="view" data-view="full-gallery" data-title="Full gallery" hidden>
-  <nav class="s crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Full gallery</span></nav>
-  <div class="title page"><h1 tabindex="-1">Full gallery</h1><p class="s">Stories through people, places and emotions</p></div>
+  <nav class="crumbs" aria-label="You are here"><a href="#home">Home</a> <span>/</span> <a href="#gallery">Gallery</a> <span>/</span> <span aria-current="page">Full gallery</span></nav>
+  <div class="title page"><h1 tabindex="-1"><span>Full gallery</span></h1><p>Stories through people, places and emotions</p></div>
   <div class="wide mosaic" id="everything"></div>
-  <div class="title plan"><h2>Let’s Tell Your Story</h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  <div class="title plan"><h2><span>Let’s tell your story</span></h2><a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
 </section>
 
 <!-- ==================== ABOUT ==================== -->
 <section class="view" data-view="about" data-title="About" hidden>
-  <div class="band" style="--h:30.7vw;--p:50% 100%;--veil:linear-gradient(#1a0d06b0,#1a0d0680 60%,#1a0d0626)">
+  <div class="band" style="--h:33vw;--p:50% 100%;--veil:linear-gradient(#1a0d06b0,#1a0d0680 60%,#1a0d0626)">
     <img src="images/hero-about.jpg" width="1620" height="660" loading="lazy" alt="Dusk sky over dark trees, the sun low and red">
-    <p class="s about">About</p>
+    <p class="eye">About</p>
     <h1 tabindex="-1">The photographer</h1>
     <hr>
-    <p class="s dots"><span>People</span><span>Stories</span><span>Emotions</span></p>
+    <p class="dots"><span>People</span><span>Stories</span><span>Emotions</span></p>
   </div>
 
   <div class="wide who">
     <!-- To show Sattwik here, replace images/about-photo.jpg with his portrait (upright, about 1000 x 1220 pixels) and change the alt text -->
     <img src="images/about-photo.jpg" width="1100" height="1342" loading="lazy" alt="Couple sitting hand in hand in front of green leaves, photographed by Sattwik Raha">
     <div>
-      <div class="title"><h2>About</h2><h3>Sattwik Raha</h3><p class="s dots"><span>Photographer</span><span>Storyteller</span></p></div>
+      <div class="title"><h2><span>About</span></h2><h3>Sattwik Raha</h3><p class="dots"><span>Photographer</span><span>Storyteller</span></p></div>
       <div class="words">
         <p>I’m Sattwik Raha, a photographer based in Kolkata, specialising in weddings, pre-weddings, portraits and fashion. For me, photography is not just about taking pictures — it’s about capturing real emotions, relationships and moments that tell a genuine story.</p>
         <p>I focus on natural expressions, honest moments and timeless frames that you can relive for years to come. Whether it’s the joy of a wedding, the chemistry of a pre-wedding, a personal portrait or a fashion story, my goal is to create photographs that feel authentic and uniquely you.</p>
@@ -348,40 +427,40 @@
 
   <!-- Numbers from the design: confirm them with Sattwik before the site goes live -->
   <ul class="facts">
-    <li><b>100+</b><span class="s">Weddings captured</span></li>
-    <li><b>50+</b><span class="s">Pre-weddings</span></li>
-    <li><b>200+</b><span class="s">Portraits</span></li>
-    <li><b>5+</b><span class="s">Years of experience</span></li>
+    <li><b>100+</b><span>Weddings captured</span></li>
+    <li><b>50+</b><span>Pre-weddings</span></li>
+    <li><b>200+</b><span>Portraits</span></li>
+    <li><b>5+</b><span>Years of experience</span></li>
   </ul>
 
-  <div class="band last" style="--h:25.6vw;--p:50% 58%;--veil:linear-gradient(#150d0799,#150d07a6)">
+  <div class="band" style="--h:31vw;--p:50% 58%;--veil:linear-gradient(#150d0799,#150d07a6)">
     <img src="images/banner-about.jpg" width="1620" height="1080" loading="lazy" alt="">
-    <p class="s">Let’s create</p>
-    <h2>Something beautiful<br>together</h2>
+    <p class="eye">Let’s create</p>
+    <h2>Something beautiful together</h2>
     <a class="btn" href="#enquiry">Send an enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
   </div>
 </section>
 
 <!-- ==================== ENQUIRY ==================== -->
 <section class="view" data-view="enquiry" data-title="Enquiry" hidden>
-  <div class="hero" style="--h:31.2vw">
+  <div class="hero" style="--h:33vw">
     <img src="images/hero-enquiry.jpg" width="1620" height="1080" loading="lazy" style="--p:50% 45%;--mp:80% 0" alt="Man kissing a woman’s forehead in an open field on a hazy evening">
     <div class="in">
       <h1 tabindex="-1"><span>Let’s</span> <span>capture</span> <span>your story</span></h1>
       <hr>
-      <p class="s cats"><a href="#wedding">Wedding</a><a href="#pre-wedding">Pre-wedding</a><a href="#portraits">Portraits</a><a href="#fashion">Fashion</a></p>
+      <p class="cats"><a href="#wedding">Wedding</a><a href="#pre-wedding">Pre-wedding</a><a href="#portraits">Portraits</a><a href="#fashion">Fashion</a></p>
     </div>
   </div>
 
-  <div class="title" style="--l:95"><h2>Enquiry</h2><p class="s wider">Tell us about your event</p></div>
+  <div class="title"><h2><span>Enquiry</span></h2><p>Tell us about your event</p></div>
   <div class="ask">
     <p class="lead">Planning a wedding, a pre-wedding shoot, or a special photoshoot? Share a few details with us and we will get in touch shortly.</p>
     <form id="ask" novalidate>
-      <label class="f all"><span class="s">Name *</span><input id="f-name" name="name" autocomplete="name" required data-miss="Please add your name."></label>
-      <label class="f all"><span class="s">Email *</span><input id="f-email" name="email" type="email" autocomplete="email" required data-miss="Please add an email address, like name@example.com."></label>
-      <label class="f half"><span class="s">Event date *</span><input id="f-date" name="date" type="date" required data-miss="Please choose a date from today onwards."><svg class="i" aria-hidden="true"><use href="#i-date"/></svg></label>
-      <label class="f half"><span class="s">Location *</span><input id="f-place" name="place" required data-miss="Please add the location."><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></label>
-      <label class="f all"><span class="s">Message *</span><textarea id="f-note" name="note" required data-miss="Please add a short message."></textarea></label>
+      <label class="f full"><span>Name *</span><input id="f-name" name="name" autocomplete="name" required data-miss="Please add your name."></label>
+      <label class="f full"><span>Email *</span><input id="f-email" name="email" type="email" autocomplete="email" required data-miss="Please add an email address, like name@example.com."></label>
+      <label class="f half"><span>Event date *</span><input id="f-date" name="date" type="date" required data-miss="Please choose a date from today onwards."><svg class="i" aria-hidden="true"><use href="#i-date"/></svg></label>
+      <label class="f half"><span>Location *</span><input id="f-place" name="place" required data-miss="Please add the location."><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></label>
+      <label class="f full"><span>Message *</span><textarea id="f-note" name="note" required data-miss="Please add a short message."></textarea></label>
       <div class="go">
         <a class="btn" id="wa" href="https://wa.me/917003896360" target="_blank" rel="noopener">Send enquiry <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
         <p id="said" aria-live="polite">Opens WhatsApp with your details filled in.</p>
@@ -390,9 +469,9 @@
   </div>
 
   <ul class="wide perks">
-    <li class="s"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>Reply within 24 hours</li>
-    <li class="s"><svg class="i" aria-hidden="true"><use href="#i-date"/></svg>Flexible packages</li>
-    <li class="s"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Personalized experience</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>Reply within 24 hours</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-date"/></svg>Flexible packages</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Personalized experience</li>
   </ul>
   <div class="wide shots">
     <img src="images/wedding-holding-hands.jpg" width="1006" height="669" loading="lazy" style="--p:30% 45%" alt="Groom holding the bride’s hand, white and red bangles on her wrist">
@@ -403,14 +482,14 @@
 
 </main>
 
-<footer class="foot s">
-  <span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kolkata</span>
+<footer class="foot">
+  <span class="last"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kolkata</span>
   <a href="https://www.instagram.com/rahasattwik" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>@rahasattwik</a>
   <a href="tel:+917003896360"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+91 70038 96360</a>
 </footer>
 
 <dialog id="box" aria-label="Photo viewer">
-  <div class="bar"><span id="num" class="s" aria-live="polite"></span><button id="shut" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
+  <div class="bar"><span id="num" aria-live="polite"></span><button id="shut" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
   <div id="reel" tabindex="-1"></div>
   <div class="bar"><span id="cap"></span><div>
     <button id="prev" type="button" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M9 5l-7 7 7 7"/></svg></button>

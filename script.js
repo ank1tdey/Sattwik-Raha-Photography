@@ -1,5 +1,5 @@
 /* Sattwik Raha Photography
-   Pages, photo viewer, full gallery, enquiry form and opening animation */
+   Pages, photo viewer, full gallery, enquiry form, camera opening and Enter screen */
 {
   const $ = (id) => document.getElementById(id),
     body = document.body;
@@ -222,29 +222,72 @@
   });
   write();
 
-  /* ---------- Opening: waits for the first photo, then click, flash, and the site opens. A tap fires it early ---------- */
+  /* ---------- Opening: the camera clicks and flashes, then the wall of photos with Enter, then the site ----------
+   A link straight to another page, such as #wedding, skips the Enter screen */
+  const WALL = 5000; // time on each wall, in milliseconds
   const intro = $('intro'),
+    door = $('door'),
+    enter = $('enter'),
+    root = document.documentElement,
     later = (ms) => new Promise((done) => setTimeout(done, ms));
-  let fired = false;
+  const behind = ['.skip', '.top', '#main', '.foot'].map((s) => document.querySelector(s)),
+    greet = now === 'home';
+  const large = [...door.querySelectorAll('.b img')],
+    loaded = (list) => Promise.all(list.map((i) => i.decode().catch(() => {})));
+  let fired = false,
+    entered = false,
+    turn;
+  const hold = (on) => {
+    root.classList.toggle('wait', on);
+    for (const e of behind) e.inert = on;
+  };
+  const welcome = async () => {
+    // the first wall is showing: bring in the second, then let them take turns
+    for (const i of large) i.src = i.dataset.src;
+    if (calm.matches) return;
+    await loaded(large.filter((i) => i.offsetWidth));
+    if (!entered) turn = setInterval(() => door.classList.toggle('turn'), WALL);
+  };
+  const comeIn = async () => {
+    if (entered) return;
+    entered = true;
+    clearInterval(turn);
+    hold(false);
+    scrollTo(0, 0);
+    door.classList.add('gone');
+    await later(calm.matches ? 0 : 1000);
+    door.remove();
+  };
+  enter.addEventListener('click', comeIn);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && greet && fired) comeIn();
+  });
   const fire = async () => {
     if (fired) return;
     fired = true;
     intro.classList.add('fire');
     await later(600); // click and flash, until the screen is white
     intro.classList.add('open');
-    document.documentElement.classList.remove('wait');
+    if (greet) welcome();
+    else hold(false);
     await later(1200);
     intro.remove();
     for (const n of ['gallery', 'about', 'enquiry']) new Image().src = 'images/hero-' + n + '.jpg'; // ready before they are asked for
   };
-  if (calm.matches) intro.remove();
-  else {
-    document.documentElement.classList.add('wait');
+  if (!greet) door.remove();
+  if (calm.matches) {
+    intro.remove();
+    fired = true;
+    if (greet) {
+      hold(true);
+      welcome();
+    }
+  } else {
+    hold(true);
     intro.addEventListener('click', fire);
-    const photo = document
-      .querySelector('.view:not([hidden]) img')
-      .decode()
-      .catch(() => {});
-    Promise.race([Promise.all([later(1500), photo, document.fonts.ready]), later(4500)]).then(fire);
+    const photos = greet
+      ? [...door.querySelectorAll('.a img')]
+      : [document.querySelector('.view:not([hidden]) img')];
+    Promise.race([Promise.all([later(1500), loaded(photos), document.fonts.ready]), later(5000)]).then(fire);
   }
 }
